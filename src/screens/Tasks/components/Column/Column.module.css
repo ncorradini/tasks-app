@@ -1,0 +1,15 @@
+.column {
+  flex: 1;
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 420px;
+  border: 1px solid var(--border-color);
+}
+
+.column h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}

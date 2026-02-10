@@ -1,20 +1,59 @@
+/* =========================
+   THEME: DARK (default)
+========================= */
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --bg-main: #12141a;
+  --bg-surface: #1a1f2b;
+  --bg-surface-alt: #22283a;
+  --border-color: #2f3650;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --text-primary: #e6e8eb;
+  --text-secondary: #a3acc2;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --primary: #6e5efc;
+  --primary-hover: #5a4ee0;
+
+  --pending: #f59e0b;
+  --in-progress: #3b82f6;
+  --completed: #22c55e;
 }
+
+/* =========================
+   THEME: LIGHT
+========================= */
+
+[data-theme="light"] {
+  --bg-main: #f4f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f2f4;
+  --border-color: #dcdfe4;
+
+  --text-primary: #172b4d;
+  --text-secondary: #6b778c;
+
+  --primary: #0052cc;
+  --primary-hover: #0747a6;
+
+  --pending: #ffab00;
+  --in-progress: #0065ff;
+  --completed: #36b37e;
+}
+
+/* =========================
+   BASE
+========================= */
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+body {
   margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }

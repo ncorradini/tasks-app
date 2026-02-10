@@ -1,0 +1,12 @@
+.card {
+  background: var(--bg-surface-alt);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: grab;
+  border: 1px solid var(--border-color);
+}
+
+.card:hover {
+  background: #242a3a;
+}
