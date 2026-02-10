@@ -1,12 +1,105 @@
 .card {
+  position: relative;
   background: var(--bg-surface-alt);
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 8px;
-  cursor: grab;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
   border: 1px solid var(--border-color);
+  cursor: grab;
+
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .card:hover {
-  background: #242a3a;
+  background: var(--bg-surface);
+}
+
+.card:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+  opacity: 0.75;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.header h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.description {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.client {
+  color: var(--text-secondary);
+}
+
+.type {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.llamada {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.envio {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.seguimiento {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+}
+
+.reunion {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.priority {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.baja {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.media {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+}
+
+.alta {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
 }

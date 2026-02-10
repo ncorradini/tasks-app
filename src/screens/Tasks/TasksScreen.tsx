@@ -7,9 +7,10 @@ import { StatsCards } from "./components/StatsCard/StatsCard";
 import { SearchFilter } from "./components/SearchFilter/SearchFilter";
 import { Board } from "./components/Board/Board";
 import { TaskForm } from "./components/TaskForm/TaskForm";
+import { MOCK_TASKS } from "../../utils";
 
 export function TasksScreen() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<Task[]>(MOCK_TASKS);
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
 

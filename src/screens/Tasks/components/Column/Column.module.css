@@ -5,6 +5,7 @@
   padding: 12px;
   min-height: 420px;
   border: 1px solid var(--border-color);
+  transition: background 0.15s ease;
 }
 
 .column h3 {

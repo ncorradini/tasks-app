@@ -1,29 +1,31 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-}
-
-input {
+input,
+textarea,
+select {
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-color);
   padding: 10px;
   border-radius: 8px;
   color: var(--text-primary);
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
 }
 
 button {
+  margin-top: 8px;
   background: var(--primary);
+  color: white;
   border: none;
   padding: 10px;
   border-radius: 8px;
-  color: white;
   cursor: pointer;
 }
