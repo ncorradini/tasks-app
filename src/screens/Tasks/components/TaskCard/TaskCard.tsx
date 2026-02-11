@@ -16,9 +16,10 @@ interface Props {
   task: Task;
   index: number;
   status: TaskStatus;
+  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
 }
 
-export function TaskCard({ task, index, status }: Props) {
+export function TaskCard({ task, index, status, setTasks }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [closestEdge, setClosestEdge] = useState<Edge | null>(null);
 
@@ -49,9 +50,43 @@ export function TaskCard({ task, index, status }: Props) {
         setClosestEdge((prev) => (prev === edge ? prev : edge));
       },
       onDragLeave: () => setClosestEdge(null),
-      onDrop: () => setClosestEdge(null),
+      onDrop: ({ source }) => {
+        setClosestEdge(null);
+
+        if (source.data.type !== "task") return;
+
+        const taskId = source.data.taskId as string;
+        const startIndex = source.data.index as number;
+        const startStatus = source.data.status as TaskStatus;
+
+        setTasks((prev) => {
+          const movingTask = prev.find((t) => t.id === taskId);
+          if (!movingTask) return prev;
+
+          const without = prev.filter((t) => t.id !== taskId);
+
+          const targetColumnTasks = without.filter((t) => t.status === status);
+          const otherTasks = without.filter((t) => t.status !== status);
+
+          let insertIndex = closestEdge === "bottom" ? index + 1 : index;
+
+          if (startStatus === status && startIndex < insertIndex) {
+            insertIndex -= 1;
+          }
+
+          const updatedTask = {
+            ...movingTask,
+            status,
+          };
+
+          const newColumnTasks = [...targetColumnTasks];
+          newColumnTasks.splice(insertIndex, 0, updatedTask);
+
+          return [...otherTasks, ...newColumnTasks];
+        });
+      },
     });
-  }, [task.id, index, status]);
+  }, [task.id, index, status, closestEdge, setTasks]);
 
   useEffect(() => {
     if (!ref.current) return;

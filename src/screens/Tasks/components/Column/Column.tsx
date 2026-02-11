@@ -1,7 +1,4 @@
 import { dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import { getReorderDestinationIndex } from "@atlaskit/pragmatic-drag-and-drop-hitbox/util/get-reorder-destination-index";
-import type { Edge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/types";
-import invariant from "tiny-invariant";
 import { useEffect, useRef } from "react";
 import styles from "./Column.module.css";
 import type { Task, TaskStatus } from "../../../../types/task";
@@ -27,50 +24,45 @@ export function Column({ title, status, tasks, setTasks }: Props) {
       onDrop: ({ source, location }) => {
         if (source.data.type !== "task") return;
 
-        const taskId = source.data.taskId as string;
-        const startStatus = source.data.status as TaskStatus;
-        const startIndex = source.data.index as number;
-
-        const destinationTasks = columnTasks;
-
-        if (startStatus === status) {
-          const [, targetRecord] = location.current.dropTargets;
-          invariant(targetRecord);
-
-          const indexOfTarget = targetRecord.data.index as number;
-          const closestEdge = targetRecord.data.closestEdge as Edge | null;
-
-          const finishIndex = getReorderDestinationIndex({
-            startIndex,
-            indexOfTarget,
-            closestEdgeOfTarget: closestEdge,
-            axis: "vertical",
-          });
-
-          setTasks((prev) => {
-            const next = [...prev.filter((t) => t.status !== status)];
-            const reordered = [...destinationTasks];
-            const [moved] = reordered.splice(startIndex, 1);
-            reordered.splice(finishIndex, 0, moved);
-            return [...next, ...reordered];
-          });
-
+        // 🔥 CLAVE: si el drop fue sobre una TaskCard,
+        // NO hacemos nada acá (ya lo resolvió TaskCard)
+        if (location.current.dropTargets.length > 1) {
           return;
         }
 
-        setTasks((prev) =>
-          prev.map((t) => (t.id === taskId ? { ...t, status } : t)),
-        );
+        const taskId = source.data.taskId as string;
+        const startStatus = source.data.status as TaskStatus;
+
+        if (startStatus === status) return;
+
+        // 👉 Drop en espacio vacío de la columna → va al final
+        setTasks((prev) => {
+          const moving = prev.find((t) => t.id === taskId);
+          if (!moving) return prev;
+
+          const without = prev.filter((t) => t.id !== taskId);
+
+          const destination = without.filter((t) => t.status === status);
+          const others = without.filter((t) => t.status !== status);
+
+          return [...others, ...destination, { ...moving, status }];
+        });
       },
     });
-  }, [tasks, columnTasks, setTasks, status]);
+  }, [setTasks, status]);
 
   return (
     <div ref={ref} className={`${styles.column} ${styles[status]}`}>
       <h3>{title}</h3>
 
       {columnTasks.map((task, index) => (
-        <TaskCard key={task.id} task={task} index={index} status={status} />
+        <TaskCard
+          key={task.id}
+          task={task}
+          index={index}
+          status={status}
+          setTasks={setTasks}
+        />
       ))}
     </div>
   );
