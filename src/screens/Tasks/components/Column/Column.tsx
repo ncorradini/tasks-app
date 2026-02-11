@@ -66,7 +66,7 @@ export function Column({ title, status, tasks, setTasks }: Props) {
   }, [tasks, columnTasks, setTasks, status]);
 
   return (
-    <div ref={ref} className={styles.column}>
+    <div ref={ref} className={`${styles.column} ${styles[status]}`}>
       <h3>{title}</h3>
 
       {columnTasks.map((task, index) => (

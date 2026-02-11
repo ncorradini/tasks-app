@@ -1,4 +1,11 @@
+.container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
 .input {
+  flex: 1;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   padding: 10px 12px;
@@ -8,4 +15,13 @@
 
 .input::placeholder {
   color: var(--text-secondary);
+}
+
+.select {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
 }

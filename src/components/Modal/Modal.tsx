@@ -15,7 +15,14 @@ export function Modal({ open, title, onClose, children }: Props) {
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <header className={styles.header}>
           <h3>{title}</h3>
-          <button onClick={onClose}>✕</button>
+
+          <button
+            className={styles.close}
+            onClick={onClose}
+            aria-label="Cerrar"
+          >
+            ✕
+          </button>
         </header>
 
         <div className={styles.content}>{children}</div>
