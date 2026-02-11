@@ -92,3 +92,31 @@ export const MOCK_TASKS: Task[] = [
     status: "pending",
   },
 ];
+
+export type TaskType = "llamada" | "envio" | "seguimiento" | "reunion";
+
+export const TASK_TYPE_CONFIG: Record<
+  TaskType,
+  { label: string; icon: string; color: string }
+> = {
+  llamada: {
+    label: "Llamada",
+    icon: "📞",
+    color: "#3b82f6",
+  },
+  envio: {
+    label: "Envío",
+    icon: "📦",
+    color: "#8b5cf6",
+  },
+  seguimiento: {
+    label: "Seguimiento",
+    icon: "👀",
+    color: "#f59e0b",
+  },
+  reunion: {
+    label: "Reunión",
+    icon: "📅",
+    color: "#10b981",
+  },
+};

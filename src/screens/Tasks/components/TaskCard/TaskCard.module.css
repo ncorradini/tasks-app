@@ -59,26 +59,8 @@
   font-size: 11px;
   font-weight: 500;
   text-transform: capitalize;
-}
-
-.llamada {
-  background: rgba(59, 130, 246, 0.15);
-  color: #3b82f6;
-}
-
-.envio {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
-}
-
-.seguimiento {
-  background: rgba(234, 179, 8, 0.15);
-  color: #eab308;
-}
-
-.reunion {
-  background: rgba(168, 85, 247, 0.15);
-  color: #a855f7;
+  background: var(--badge-type-bg);
+  color: var(--badge-type-color);
 }
 
 .priority {

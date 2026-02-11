@@ -13,6 +13,9 @@
   --pending: #f59e0b;
   --in-progress: #3b82f6;
   --completed: #22c55e;
+
+  --badge-type-bg: rgba(157, 157, 157, 0.15);
+  --badge-type-color: #d7d7d7;
 }
 
 [data-theme="light"] {
@@ -30,6 +33,9 @@
   --pending: #ffab00;
   --in-progress: #0065ff;
   --completed: #36b37e;
+
+  --badge-type-bg: rgba(0, 0, 0, 0.06);
+  --badge-type-color: #333333;
 }
 
 * {

@@ -11,6 +11,7 @@ import { DropIndicator } from "@atlaskit/pragmatic-drag-and-drop-react-drop-indi
 import { useEffect, useRef, useState } from "react";
 import styles from "./TaskCard.module.css";
 import type { Task, TaskStatus } from "../../../../types/task";
+import { TASK_TYPE_CONFIG } from "../../../../utils";
 
 interface Props {
   task: Task;
@@ -105,7 +106,9 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
   return (
     <div ref={ref} className={styles.card}>
       <div className={styles.header}>
-        <h4>{task.title}</h4>
+        <h4>
+          {TASK_TYPE_CONFIG[task.type].icon} {task.title}
+        </h4>
         <span className={`${styles.priority} ${styles[task.priority]}`}>
           {task.priority}
         </span>
@@ -115,9 +118,7 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
 
       <div className={styles.meta}>
         <span className={styles.client}>👤 {task.client}</span>
-        <span className={`${styles.type} ${styles[task.type]}`}>
-          {task.type}
-        </span>
+        <span className={styles.type}>{task.type}</span>
       </div>
 
       {closestEdge && <DropIndicator edge={closestEdge} />}

@@ -31,9 +31,9 @@ export function SearchFilter({
         }
       >
         <option value="all">Todas</option>
-        <option value="baja">Prioridad baja</option>
-        <option value="media">Prioridad media</option>
-        <option value="alta">Prioridad alta</option>
+        <option value="baja">🟢 Prioridad baja</option>
+        <option value="media">🟡 Prioridad media</option>
+        <option value="alta">🔴 Prioridad alta</option>
       </select>
     </div>
   );
