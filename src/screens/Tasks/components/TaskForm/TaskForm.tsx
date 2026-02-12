@@ -12,6 +12,7 @@ export function TaskForm({ onSubmit }: Props) {
   const [client, setClient] = useState("");
   const [type, setType] = useState<TaskType>("llamada");
   const [priority, setPriority] = useState<TaskPriority>("media");
+  const [dueDate, setDueDate] = useState<string>("");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -24,50 +25,79 @@ export function TaskForm({ onSubmit }: Props) {
       type,
       priority,
       status: "pending",
+      dueDate: dueDate || null,
     });
   }
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <input
-        placeholder="Título"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        required
-      />
+      <div className={styles.field}>
+        <label>Título</label>
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Ej: Llamar a cliente ACME"
+          required
+        />
+      </div>
 
-      <textarea
-        placeholder="Descripción"
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-      />
+      <div className={styles.field}>
+        <label>Descripción</label>
+        <textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Detalles relevantes de la tarea"
+        />
+      </div>
 
-      <input
-        placeholder="Cliente"
-        value={client}
-        onChange={(e) => setClient(e.target.value)}
-      />
+      <div className={styles.field}>
+        <label>Cliente</label>
+        <input
+          value={client}
+          onChange={(e) => setClient(e.target.value)}
+          placeholder="Nombre del cliente"
+        />
+      </div>
 
-      <select
-        value={type}
-        onChange={(e) => setType(e.target.value as TaskType)}
-      >
-        <option value="llamada">Llamada</option>
-        <option value="envio">Envío</option>
-        <option value="seguimiento">Seguimiento</option>
-        <option value="reunion">Reunión</option>
-      </select>
+      <div className={styles.row}>
+        <div className={styles.field}>
+          <label>Tipo</label>
+          <select
+            value={type}
+            onChange={(e) => setType(e.target.value as TaskType)}
+          >
+            <option value="llamada">Llamada</option>
+            <option value="envio">Envío</option>
+            <option value="seguimiento">Seguimiento</option>
+            <option value="reunion">Reunión</option>
+          </select>
+        </div>
 
-      <select
-        value={priority}
-        onChange={(e) => setPriority(e.target.value as TaskPriority)}
-      >
-        <option value="baja">Baja</option>
-        <option value="media">Media</option>
-        <option value="alta">Alta</option>
-      </select>
+        <div className={styles.field}>
+          <label>Prioridad</label>
+          <select
+            value={priority}
+            onChange={(e) => setPriority(e.target.value as TaskPriority)}
+          >
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+      </div>
 
-      <button type="submit">Crear tarea</button>
+      <div className={styles.field}>
+        <label>Fecha de vencimiento</label>
+        <input
+          type="date"
+          value={dueDate}
+          onChange={(e) => setDueDate(e.target.value)}
+        />
+      </div>
+
+      <button type="submit" className={styles.submit}>
+        Crear tarea
+      </button>
     </form>
   );
 }

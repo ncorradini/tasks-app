@@ -9,6 +9,7 @@ export const MOCK_TASKS: Task[] = [
     type: "llamada",
     priority: "alta",
     status: "pending",
+    dueDate: "2026-02-15",
   },
   {
     id: "2",
@@ -18,6 +19,7 @@ export const MOCK_TASKS: Task[] = [
     type: "envio",
     priority: "media",
     status: "inProgress",
+    dueDate: null,
   },
   {
     id: "3",
@@ -27,6 +29,7 @@ export const MOCK_TASKS: Task[] = [
     type: "seguimiento",
     priority: "baja",
     status: "completed",
+    dueDate: "2026-02-05",
   },
   {
     id: "4",
@@ -36,6 +39,7 @@ export const MOCK_TASKS: Task[] = [
     type: "reunion",
     priority: "alta",
     status: "pending",
+    dueDate: "2026-02-13",
   },
   {
     id: "5",
@@ -45,6 +49,7 @@ export const MOCK_TASKS: Task[] = [
     type: "envio",
     priority: "alta",
     status: "pending",
+    dueDate: null,
   },
   {
     id: "6",
@@ -54,6 +59,7 @@ export const MOCK_TASKS: Task[] = [
     type: "llamada",
     priority: "media",
     status: "inProgress",
+    dueDate: "2026-03-01",
   },
   {
     id: "7",
@@ -63,6 +69,7 @@ export const MOCK_TASKS: Task[] = [
     type: "seguimiento",
     priority: "media",
     status: "pending",
+    dueDate: null,
   },
   {
     id: "8",
@@ -72,6 +79,7 @@ export const MOCK_TASKS: Task[] = [
     type: "reunion",
     priority: "alta",
     status: "inProgress",
+    dueDate: "2026-02-18",
   },
   {
     id: "9",
@@ -81,6 +89,7 @@ export const MOCK_TASKS: Task[] = [
     type: "envio",
     priority: "baja",
     status: "completed",
+    dueDate: null,
   },
   {
     id: "10",
@@ -90,6 +99,7 @@ export const MOCK_TASKS: Task[] = [
     type: "llamada",
     priority: "alta",
     status: "pending",
+    dueDate: "2026-02-01",
   },
 ];
 

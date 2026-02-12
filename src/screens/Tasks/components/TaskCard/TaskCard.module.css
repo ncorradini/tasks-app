@@ -6,7 +6,6 @@
   margin-bottom: 12px;
   border: 1px solid var(--border-color);
   cursor: grab;
-
   transition:
     background 0.15s ease,
     transform 0.15s ease,
@@ -19,8 +18,13 @@
 
 .card:active {
   cursor: grabbing;
-  transform: scale(0.98);
-  opacity: 0.75;
+  transform: scale(0.99);
+}
+
+.card[data-dragging="true"] {
+  opacity: 0.95;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+  border-color: #3b82f6;
 }
 
 .header {
@@ -84,4 +88,22 @@
 .alta {
   background: rgba(239, 68, 68, 0.15);
   color: #ef4444;
+}
+
+.dueDate {
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.overdue {
+  border-color: #ef4444;
+}
+
+.overdue .dueDate {
+  color: #ef4444;
+}
+
+.dueSoon .dueDate {
+  color: #f59e0b;
 }

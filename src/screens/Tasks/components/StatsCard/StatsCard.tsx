@@ -1,6 +1,6 @@
 import type { Task } from "../../../../types/task";
 import styles from "./StatsCard.module.css";
-
+import { isDueSoon } from "../../../../utils/date";
 interface Props {
   tasks: Task[];
 }
@@ -10,6 +10,8 @@ export function StatsCards({ tasks }: Props) {
   const pending = tasks.filter((t) => t.status === "pending").length;
   const inProgress = tasks.filter((t) => t.status === "inProgress").length;
   const completed = tasks.filter((t) => t.status === "completed").length;
+
+  const dueSoon = tasks.filter((t) => t.dueDate && isDueSoon(t.dueDate)).length;
 
   return (
     <div className={styles.grid}>
@@ -31,6 +33,12 @@ export function StatsCards({ tasks }: Props) {
         value={completed}
         color="var(--completed)"
         icon={<CompletedIcon />}
+      />
+      <Stat
+        label="Vencen esta semana"
+        value={dueSoon}
+        color="var(--expire)"
+        icon={<DueIcon />}
       />
     </div>
   );
@@ -114,6 +122,22 @@ function CompletedIcon() {
         strokeWidth="2"
         fill="none"
       />
+    </svg>
+  );
+}
+
+function DueIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path d="M12 7v5l3 3" stroke="currentColor" strokeWidth="2" fill="none" />
     </svg>
   );
 }

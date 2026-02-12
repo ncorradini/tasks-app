@@ -1,31 +1,84 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 18px;
+  padding: 4px 2px;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
 }
 
-input,
-textarea,
-select {
-  background: var(--bg-surface-alt);
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  padding: 10px;
-  border-radius: 8px;
-  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 11px 12px;
   font-size: 14px;
+  color: var(--text-primary);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 
-textarea {
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+  background: var(--bg-surface-alt);
+}
+
+.field textarea {
   resize: vertical;
-  min-height: 80px;
+  min-height: 90px;
 }
 
-button {
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.submit {
   margin-top: 8px;
   background: var(--primary);
   color: white;
   border: none;
-  padding: 10px;
-  border-radius: 8px;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+}
+
+.submit:active {
+  transform: scale(0.98);
 }

@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./TaskCard.module.css";
 import type { Task, TaskStatus } from "../../../../types/task";
 import { TASK_TYPE_CONFIG } from "../../../../utils";
+import { isDueSoon, isOverdue, formatDate } from "../../../../utils/date";
 
 interface Props {
   task: Task;
@@ -23,6 +24,7 @@ interface Props {
 export function TaskCard({ task, index, status, setTasks }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [closestEdge, setClosestEdge] = useState<Edge | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -31,17 +33,8 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
       element: ref.current,
       getData: ({ input, element }) =>
         attachClosestEdge(
-          {
-            type: "task",
-            taskId: task.id,
-            index,
-            status,
-          },
-          {
-            input,
-            element,
-            allowedEdges: ["top", "bottom"],
-          },
+          { type: "task", taskId: task.id, index, status },
+          { input, element, allowedEdges: ["top", "bottom"] },
         ),
       onDragEnter: (args) => {
         setClosestEdge(extractClosestEdge(args.self.data));
@@ -53,7 +46,6 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
       onDragLeave: () => setClosestEdge(null),
       onDrop: ({ source }) => {
         setClosestEdge(null);
-
         if (source.data.type !== "task") return;
 
         const taskId = source.data.taskId as string;
@@ -65,21 +57,15 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
           if (!movingTask) return prev;
 
           const without = prev.filter((t) => t.id !== taskId);
-
           const targetColumnTasks = without.filter((t) => t.status === status);
           const otherTasks = without.filter((t) => t.status !== status);
 
           let insertIndex = closestEdge === "bottom" ? index + 1 : index;
-
           if (startStatus === status && startIndex < insertIndex) {
             insertIndex -= 1;
           }
 
-          const updatedTask = {
-            ...movingTask,
-            status,
-          };
-
+          const updatedTask = { ...movingTask, status };
           const newColumnTasks = [...targetColumnTasks];
           newColumnTasks.splice(insertIndex, 0, updatedTask);
 
@@ -100,11 +86,24 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
         index,
         status,
       }),
+      onDragStart: () => setIsDragging(true),
+      onDrop: () => setIsDragging(false),
     });
   }, [task.id, index, status]);
 
+  const dueClass =
+    task.dueDate && isOverdue(task.dueDate)
+      ? styles.overdue
+      : task.dueDate && isDueSoon(task.dueDate)
+        ? styles.dueSoon
+        : "";
+
   return (
-    <div ref={ref} className={styles.card}>
+    <article
+      ref={ref}
+      data-dragging={isDragging}
+      className={`${styles.card} ${dueClass}`}
+    >
       <div className={styles.header}>
         <h4>
           {TASK_TYPE_CONFIG[task.type].icon} {task.title}
@@ -121,7 +120,11 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
         <span className={styles.type}>{task.type}</span>
       </div>
 
+      {task.dueDate && (
+        <div className={styles.dueDate}>⏰ {formatDate(task.dueDate)}</div>
+      )}
+
       {closestEdge && <DropIndicator edge={closestEdge} />}
-    </div>
+    </article>
   );
 }

@@ -10,4 +10,5 @@ export interface Task {
   type: TaskType;
   priority: TaskPriority;
   status: TaskStatus;
+  dueDate: string | null;
 }
