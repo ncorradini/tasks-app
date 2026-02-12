@@ -114,12 +114,15 @@ export function TaskCard({
       data-dragging={isDragging}
       className={`${styles.card} ${dueClass}`}
     >
-      <div className={styles.header}>
-        <h4>
-          {TASK_TYPE_CONFIG[task.type].icon} {task.title}
-        </h4>
+      <div className={styles.topRow}>
+        <div className={styles.titleGroup}>
+          <span className={styles.icon}>
+            {TASK_TYPE_CONFIG[task.type].icon}
+          </span>
+          <h4>{task.title}</h4>
+        </div>
 
-        <div className={styles.actions}>
+        <div className={styles.rightGroup}>
           <span className={`${styles.priority} ${styles[task.priority]}`}>
             {task.priority}
           </span>
@@ -155,16 +158,20 @@ export function TaskCard({
         </div>
       </div>
 
-      <p className={styles.description}>{task.description}</p>
-
-      <div className={styles.meta}>
-        <span className={styles.client}>👤 {task.client}</span>
-        <span className={styles.type}>{task.type}</span>
-      </div>
-
-      {task.dueDate && (
-        <div className={styles.dueDate}>⏰ {formatDate(task.dueDate)}</div>
+      {task.description && (
+        <p className={styles.description}>{task.description}</p>
       )}
+
+      <div className={styles.bottomRow}>
+        <div className={styles.leftMeta}>
+          <span className={styles.client}>👤 {task.client}</span>
+          <span className={styles.type}>{task.type}</span>
+        </div>
+
+        {task.dueDate && (
+          <span className={styles.dueDate}>⏰ {formatDate(task.dueDate)}</span>
+        )}
+      </div>
 
       {closestEdge && <DropIndicator edge={closestEdge} />}
     </article>
