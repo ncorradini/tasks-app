@@ -19,6 +19,8 @@ export function TasksScreen() {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Task | null>(null);
+  const [deleting, setDeleting] = useState<Task | null>(null);
 
   const [priorityFilter, setPriorityFilter] = useState<
     "all" | "baja" | "media" | "alta"
@@ -57,16 +59,66 @@ export function TasksScreen() {
         onDueFilterChange={setDueFilter}
       />
 
-      <Board tasks={filteredTasks} setTasks={setTasks} />
+      <Board
+        tasks={filteredTasks}
+        setTasks={setTasks}
+        onEdit={setEditing}
+        onDelete={setDeleting}
+      />
 
-      <Modal open={open} title="Nueva tarea" onClose={() => setOpen(false)}>
+      <Modal
+        open={open || !!editing}
+        title={editing ? "Editar tarea" : "Nueva tarea"}
+        onClose={() => {
+          setOpen(false);
+          setEditing(null);
+        }}
+      >
         <TaskForm
+          initialTask={editing ?? undefined}
           onSubmit={(task) => {
-            setTasks((prev) => [...prev, task]);
+            setTasks((prev) =>
+              editing
+                ? prev.map((t) => (t.id === task.id ? task : t))
+                : [...prev, task],
+            );
+            setEditing(null);
             setOpen(false);
-            setToast("Tarea creada con éxito");
+            setToast("Tarea guardada con éxito");
           }}
         />
+      </Modal>
+
+      <Modal
+        open={!!deleting}
+        title="Eliminar tarea"
+        onClose={() => setDeleting(null)}
+      >
+        <div className={styles.confirmContent}>
+          <p className={styles.confirmText}>
+            Esta acción eliminará la tarea de forma permanente.
+          </p>
+
+          <div className={styles.confirmActions}>
+            <button
+              className={styles.cancelBtn}
+              onClick={() => setDeleting(null)}
+            >
+              Cancelar
+            </button>
+
+            <button
+              className={styles.deleteBtn}
+              onClick={() => {
+                setTasks((prev) => prev.filter((t) => t.id !== deleting?.id));
+                setDeleting(null);
+                setToast("Tarea eliminada correctamente");
+              }}
+            >
+              Eliminar
+            </button>
+          </div>
+        </div>
       </Modal>
 
       {toast && <Toast message={toast} onClose={() => setToast(null)} />}

@@ -4,3 +4,54 @@
   flex-direction: column;
   gap: 28px;
 }
+
+.confirmContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 0 4px;
+}
+
+.confirmText {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancelBtn {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.cancelBtn:hover {
+  background: var(--bg-surface);
+}
+
+.deleteBtn {
+  background: #ef4444;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.deleteBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+}

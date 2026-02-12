@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Task, TaskPriority, TaskType } from "../../../../types/task";
 import styles from "./TaskForm.module.css";
 
 interface Props {
   onSubmit: (task: Task) => void;
+  initialTask?: Task;
 }
 
-export function TaskForm({ onSubmit }: Props) {
+export function TaskForm({ onSubmit, initialTask }: Props) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [client, setClient] = useState("");
@@ -14,17 +15,28 @@ export function TaskForm({ onSubmit }: Props) {
   const [priority, setPriority] = useState<TaskPriority>("media");
   const [dueDate, setDueDate] = useState<string>("");
 
+  useEffect(() => {
+    if (!initialTask) return;
+
+    setTitle(initialTask.title);
+    setDescription(initialTask.description);
+    setClient(initialTask.client);
+    setType(initialTask.type);
+    setPriority(initialTask.priority);
+    setDueDate(initialTask.dueDate ?? "");
+  }, [initialTask]);
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     onSubmit({
-      id: crypto.randomUUID(),
+      id: initialTask?.id ?? crypto.randomUUID(),
       title,
       description,
       client,
       type,
       priority,
-      status: "pending",
+      status: initialTask?.status ?? "pending",
       dueDate: dueDate || null,
     });
   }
@@ -33,12 +45,7 @@ export function TaskForm({ onSubmit }: Props) {
     <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.field}>
         <label>Título</label>
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Ej: Llamar a cliente ACME"
-          required
-        />
+        <input value={title} onChange={(e) => setTitle(e.target.value)} />
       </div>
 
       <div className={styles.field}>
@@ -46,17 +53,12 @@ export function TaskForm({ onSubmit }: Props) {
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Detalles relevantes de la tarea"
         />
       </div>
 
       <div className={styles.field}>
         <label>Cliente</label>
-        <input
-          value={client}
-          onChange={(e) => setClient(e.target.value)}
-          placeholder="Nombre del cliente"
-        />
+        <input value={client} onChange={(e) => setClient(e.target.value)} />
       </div>
 
       <div className={styles.row}>
@@ -95,8 +97,8 @@ export function TaskForm({ onSubmit }: Props) {
         />
       </div>
 
-      <button type="submit" className={styles.submit}>
-        Crear tarea
+      <button className={styles.submit} type="submit">
+        Guardar
       </button>
     </form>
   );

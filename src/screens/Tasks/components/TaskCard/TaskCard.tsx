@@ -19,11 +19,21 @@ interface Props {
   index: number;
   status: TaskStatus;
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  onEdit: (task: Task) => void;
+  onDelete: (task: Task) => void;
 }
 
-export function TaskCard({ task, index, status, setTasks }: Props) {
+export function TaskCard({
+  task,
+  index,
+  status,
+  setTasks,
+  onEdit,
+  onDelete,
+}: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [closestEdge, setClosestEdge] = useState<Edge | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
@@ -108,9 +118,41 @@ export function TaskCard({ task, index, status, setTasks }: Props) {
         <h4>
           {TASK_TYPE_CONFIG[task.type].icon} {task.title}
         </h4>
-        <span className={`${styles.priority} ${styles[task.priority]}`}>
-          {task.priority}
-        </span>
+
+        <div className={styles.actions}>
+          <span className={`${styles.priority} ${styles[task.priority]}`}>
+            {task.priority}
+          </span>
+
+          <button
+            className={styles.menuBtn}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            ⋮
+          </button>
+
+          {menuOpen && (
+            <div className={styles.menu}>
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  onEdit(task);
+                }}
+              >
+                Editar
+              </button>
+              <button
+                className={styles.danger}
+                onClick={() => {
+                  setMenuOpen(false);
+                  onDelete(task);
+                }}
+              >
+                Eliminar
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       <p className={styles.description}>{task.description}</p>

@@ -107,3 +107,62 @@
 .dueSoon .dueDate {
   color: #f59e0b;
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.menuBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.menuBtn:hover {
+  background: var(--bg-surface-alt);
+}
+
+.menu {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  min-width: 150px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  padding: 6px;
+}
+
+.menu button {
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.menu button:hover {
+  background: var(--bg-surface-alt);
+}
+
+.menu .danger {
+  color: #ef4444;
+}
+
+.card[data-dragging="true"] {
+  border: 2px solid #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
